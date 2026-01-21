@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agenda - Loja Maçônica General Sodré 41">
+    <title>Agenda | Loja Maçônica General Sodré 41</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="stylesheet" href="static/calendar.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="Images/logo-loja.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <!-- ========================================
+         HEADER - Navegação principal (Copiado do index.html)
+    ======================================== -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <div class="header__logo">
+                    <!-- Placeholder Símbolo maçônico - usando mesmo espaço do index -->
+                </div>
+                <div class="header__title">
+                    <span class="header__name">Loja Maçônica</span>
+                    <span class="header__subtitle">General Sodré 41</span>
+                </div>
+            </div>
+
+            <nav class="header__nav" aria-label="Navegação principal">
+                <input type="checkbox" id="menu-toggle" class="header__menu-toggle" aria-hidden="true">
+                <label for="menu-toggle" class="header__menu-icon" aria-label="Abrir menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <ul class="header__menu">
+                    <li><a href="index.html#inicio" class="header__link">Início</a></li>
+                    <li><a href="index.html#historia" class="header__link">História</a></li>
+                    <li><a href="index.html#patrono" class="header__link">Patrono</a></li>
+                    <li><a href="index.html#administracoes" class="header__link">Administrações</a></li>
+                    <li><a href="index.html#medalha" class="header__link">Medalha Oscar Martins</a></li>
+                    <li><a href="index.html#galeria" class="header__link">Galeria</a></li>
+                    <li><a href="index.html#contato" class="header__link">Contato</a></li>
+                    <li><a href="#" class="header__link" id="agenda_link">Agenda</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================
+         HERO SECTION - Pequena intro
+    ======================================== -->
+    <section class="hero hero--small">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+            <h1 class="hero__title">Agenda da Loja</h1>
+            <p class="hero__subtitle">Eventos e atividades programadas</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MAIN CONTENT - Calendário
+    ======================================== -->
+    <main class="calendar-section">
+        <div class="container">
+            <div class="calendar-container">
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="calendar-btn" aria-label="Mês Anterior">&lt; Anterior</button>
+                    <h2 id="currentMonthYear" class="calendar-title"></h2>
+                    <button id="nextMonth" class="calendar-btn" aria-label="Próximo Mês">Próximo &gt;</button>
+                </div>
+
+                <div class="calendar-grid">
+                    <!-- Dias da semana headers -->
+                    <div class="calendar-header">Dom</div>
+                    <div class="calendar-header">Seg</div>
+                    <div class="calendar-header">Ter</div>
+                    <div class="calendar-header">Qua</div>
+                    <div class="calendar-header">Qui</div>
+                    <div class="calendar-header">Sex</div>
+                    <div class="calendar-header">Sáb</div>
+
+                    <!-- Dias do mês serão injetados via JS -->
+                    <div id="calendarDays" class="calendar-days"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Coluna 1 - Sobre -->
+                <div class="footer__column">
+                    <div class="footer__brand">
+
+                        <span>General Sodré 41</span>
+                    </div>
+                    <p class="footer__description">
+                        Loja Maçônica filiada a Grande Loja Maçônica de Minas Gerais,
+                        promovendo os valores de liberdade, igualdade e
+                        fraternidade desde 1953.
+                    </p>
+                </div>
+
+                <!-- Coluna 2 - Links -->
+                <div class="footer__column">
+                    <h4 class="footer__title">Navegação</h4>
+                    <nav class="footer__nav" aria-label="Navegação do rodapé">
+                        <a href="index.html#inicio">Início</a>
+                        <a href="index.html#historia">História</a>
+                        <a href="index.html#patrono">Patrono</a>
+                        <a href="index.html#administracoes">Administrações</a>
+                        <a href="index.html#medalha">Medalha Oscar Martins</a>
+                        <a href="index.html#galeria">Galeria</a>
+                        <a href="index.html#contato">Contato</a>
+                        <a href="calendario.html">Agenda</a>
+                    </nav>
+                </div>
+
+                <!-- Coluna 3 - Institucional -->
+                <div class="footer__column">
+                    <h4 class="footer__title">Institucional</h4>
+                    <p class="footer__info">
+                        <strong>Grande Loja Maçônica de Minas Gerais</strong><br>
+                        Jurisdicionada a GLMMG<br>
+                        Loja nº 41
+                    </p>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="footer__bottom">
+                <p>&copy; 2025 Loja Maçônica General Sodré 41. Todos os direitos reservados.</p>
+                <p class="footer__motto">Liberdade • Igualdade • Fraternidade</p>
+                <p class="footer__motto">Desenvolvido por <a href="https://projetoreiner.com/" class="header__link"
+                        target="_blank">Projeto
+                        Reiner</a> e <a href="https://v0-briankeven.vercel.app/" class="header__link"
+                        target="_blank">Brian Keven</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/calendar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Registros e CRUD</title>
+    <link rel="icon" href="Images/logo-loja.svg" type="image/svg+xml">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+        }
+
+        /* Form Section */
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        input,
+        textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.delete-btn {
+            background-color: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        button.delete-btn:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        button.edit-btn {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            margin-right: 0.5rem;
+        }
+
+        button.edit-btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* Table/List Section */
+        .records-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        td {
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Feedback Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1rem;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0;
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Gerenciador de Registros</h1>
+            <p class="subtitle">Sistema CRUD com PHP e MySQL</p>
+        </header>
+
+        <div class="card">
+            <h2 id="form-title">Novo Registro</h2>
+            <form id="recordForm">
+                <input type="hidden" id="recordId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="dia">Dia</label>
+                        <input type="number" id="dia" name="dia" required min="1" max="31" placeholder="Ex: 15">
+                    </div>
+                    <div class="form-group">
+                        <label for="mes">Mês</label>
+                        <input type="number" id="mes" name="mes" required min="1" max="12" placeholder="Ex: 06">
+                    </div>
+                    <div class="form-group">
+                        <label for="ano">Ano</label>
+                        <input type="number" id="ano" name="ano" required min="2000" max="2100" placeholder="Ex: 2024">
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" rows="3" required
+                        placeholder="Digite os detalhes do registro..."></textarea>
+                </div>
+                <div style="margin-top: 1rem; text-align: right;">
+                    <button type="button" id="cancelBtn"
+                        style="display: none; background-color: #94a3b8; margin-right: 10px;">Cancelar</button>
+                    <button type="submit" id="submitBtn">Salvar Registro</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="records-header">
+            <h2>Registros Salvos</h2>
+            <button onclick="loadRecords()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Atualizar Lista</button>
+        </div>
+
+        <div class="scroll-table">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th width="150">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Records will be loaded here -->
+                </tbody>
+            </table>
+            <p id="noRecords" style="text-align: center; color: var(--text-secondary); display: none; padding: 2rem;">
+                Nenhum registro encontrado.</p>
+        </div>
+    </div>
+
+    <div id="toast">Operação realizada com sucesso!</div>
+
+    <script src="api.js"></script>
+</body>
+
+</html>
